@@ -1,0 +1,12 @@
+# 运行数据
+clipboard.json
+theme.json
+files/
+logs/
+
+# 第三方二进制（自行下载 nssm.exe 放进 tools）
+tools/nssm.exe
+
+# Python
+__pycache__/
+*.pyc
