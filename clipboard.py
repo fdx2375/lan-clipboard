@@ -126,6 +126,8 @@ PAGE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>局域网剪贴板</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/favicon.ico">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#12141a;color:#e6e8ee;font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
@@ -882,7 +884,12 @@ class Handler(BaseHTTPRequestHandler):
             }.get(ext) or mimetypes.guess_type(name)[0] or "application/octet-stream"
             self._send_file(fp, ctype)
         elif path == "/favicon.ico":
-            self._send(204)
+            fpi = os.path.join(HERE, "favicon.ico")
+            if os.path.isfile(fpi):
+                with open(fpi, "rb") as f:
+                    self._send(200, f.read(), "image/x-icon")
+            else:
+                self._send(204)
         else:
             self._send(404, b'{"error":"not found"}')
 
